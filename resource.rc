@@ -1,0 +1,90 @@
+#pragma code_page(65001)
+#include <windows.h>
+
+#define RT_MANIFEST 24
+#define IDD_FINDREPLACE 201
+#define IDD_GOTOLINE 202
+#define IDD_SETTINGS 203
+#define IDC_EDT_FIND 2001
+#define IDC_EDT_REPLACE 2002
+#define IDC_CHK_CASE 2003
+#define IDC_CHK_REGEX 2004
+#define IDC_BTN_FINDNEXT 2005
+#define IDC_BTN_REPLACE 2006
+#define IDC_BTN_REPLACEALL 2007
+#define IDC_EDT_LINENUM 2101
+#define IDC_CHK_FOLDING 2201
+#define IDC_CHK_SETWRAP 2202
+#define IDC_RAD_TAB2 2203
+#define IDC_RAD_TAB4 2204
+#define IDC_RAD_THEME_LIGHT 2205
+#define IDC_RAD_THEME_DARK 2206
+#define IDC_RAD_THEME_WARM 2207
+#define IDC_BTN_SETFONT 2208
+#define IDC_CHK_GUIDES 2209
+#define IDC_BTN_REG_ASSOC 2210
+#define IDC_BTN_UNREG_ASSOC 2211
+#define IDC_GRP_EDIT 2220
+#define IDC_GRP_TAB 2221
+#define IDC_GRP_THEME 2222
+#define IDC_GRP_ASSOC 2223
+#define IDC_CHK_AS_TXT 2230
+#define IDC_CHK_AS_JSON 2231
+#define IDC_CHK_AS_XML 2232
+#define IDC_CHK_AS_CODE 2233
+#define IDC_CHK_AS_SQL 2234
+#define IDC_CHK_AS_WEB 2235
+
+1 RT_MANIFEST "AsmCodePad.manifest"
+101 ICON "icons/app_main.ico"
+102 ICON "icons/type_txt.ico"
+103 ICON "icons/type_json.ico"
+104 ICON "icons/type_xml.ico"
+105 ICON "icons/type_cs.ico"
+106 ICON "icons/type_sql.ico"
+107 ICON "icons/type_web.ico"
+
+IDD_GOTOLINE DIALOGEX 0, 0, 210, 76
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Go to Line"
+FONT 9, "Microsoft YaHei UI"
+BEGIN
+    LTEXT           "Line:", -1, 14, 18, 46, 12
+    EDITTEXT        IDC_EDT_LINENUM, 64, 15, 130, 17, ES_NUMBER | ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 78, 44, 54, 20
+    PUSHBUTTON      "Cancel", IDCANCEL, 140, 44, 54, 20
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 296, 306
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Preferences"
+FONT 9, "Microsoft YaHei UI"
+BEGIN
+    GROUPBOX        "Editing & Display", IDC_GRP_EDIT, 12, 10, 272, 80
+    AUTOCHECKBOX    "Enable code folding", IDC_CHK_FOLDING, 22, 26, 250, 14
+    AUTOCHECKBOX    "Word wrap", IDC_CHK_SETWRAP, 22, 46, 250, 14
+    AUTOCHECKBOX    "Show indent guides", IDC_CHK_GUIDES, 22, 66, 250, 14
+
+    GROUPBOX        "Tab Width", IDC_GRP_TAB, 12, 96, 128, 46
+    AUTORADIOBUTTON "2 Spaces", IDC_RAD_TAB2, 22, 116, 52, 14, WS_GROUP
+    AUTORADIOBUTTON "4 Spaces", IDC_RAD_TAB4, 78, 116, 54, 14
+
+    GROUPBOX        "Theme", IDC_GRP_THEME, 146, 96, 138, 66
+    AUTORADIOBUTTON "Light", IDC_RAD_THEME_LIGHT, 156, 112, 118, 14, WS_GROUP
+    AUTORADIOBUTTON "Dark", IDC_RAD_THEME_DARK, 156, 128, 118, 14
+    AUTORADIOBUTTON "Warm", IDC_RAD_THEME_WARM, 156, 144, 118, 14
+
+    GROUPBOX        "File Associations", IDC_GRP_ASSOC, 12, 168, 272, 96
+    AUTOCHECKBOX    "TXT / Markdown (.txt .md .log .ini)", IDC_CHK_AS_TXT, 22, 184, 126, 14
+    AUTOCHECKBOX    "JSON (.json .jsonc)", IDC_CHK_AS_JSON, 154, 184, 122, 14
+    AUTOCHECKBOX    "XML / Config (.xml .xaml .svg)", IDC_CHK_AS_XML, 22, 202, 126, 14
+    AUTOCHECKBOX    "C/C++/C#/Java/Py/Rust", IDC_CHK_AS_CODE, 154, 202, 122, 14
+    AUTOCHECKBOX    "SQL (.sql)", IDC_CHK_AS_SQL, 22, 220, 126, 14
+    AUTOCHECKBOX    "Web (.html .vue .js .ts .css)", IDC_CHK_AS_WEB, 154, 220, 122, 14
+    PUSHBUTTON      "Apply", IDC_BTN_REG_ASSOC, 22, 240, 120, 18
+    PUSHBUTTON      "Remove All", IDC_BTN_UNREG_ASSOC, 154, 240, 120, 18
+
+    PUSHBUTTON      "Font...", IDC_BTN_SETFONT, 12, 274, 82, 22
+    DEFPUSHBUTTON   "OK", IDOK, 162, 274, 58, 22
+    PUSHBUTTON      "Cancel", IDCANCEL, 226, 274, 58, 22
+END

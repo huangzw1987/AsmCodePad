@@ -1,0 +1,26 @@
+# Build intermediates
+obj/
+*.obj
+*.res
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Visual Studio / editor files
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+
+# Release artifacts are uploaded to GitHub Releases, not committed
+release/
+*.zip
+
+# Keep the prebuilt executable in the repository
+!bin/
+!bin/AsmCodePad.exe
