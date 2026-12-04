@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 
 echo ========================================================
-echo   AsmCodePad v42 (Fix Text Select vs TOC Scrollbar + Exact Mid-Table Rowspan)
+echo   AsmCodePad v43 (Desktop New Text Document + Multi-Icon)
 echo ========================================================
 
 where ml64.exe >nul 2>nul

@@ -3,6 +3,20 @@
 All notable changes to this project are documented here.  
 本项目的重要变更记录于此。
 
+## v43 — 2026-12-04
+
+Public update / 公开发布更新.
+
+### Added / 新增
+
+- 注册 TXT 类型时保留 Windows 资源管理器「新建 → 文本文档」入口 / Preserve the Windows Explorer "New → Text Document" entry when registering the TXT group.
+- 为 TXT / JSON / XML / CS / SQL / WEB 六类文件写入友好类型名与专属图标 / Write friendly type names and dedicated icons for TXT / JSON / XML / CS / SQL / WEB files.
+
+### Changed / 变更
+
+- 构建版本升级至 v43 / Build version bumped to v43.
+- 文件关联注册改造为 32 字节分组表，支持类型名与 ShellNew / File association registration now uses a 32-byte group table with type names and ShellNew support.
+
 ## v42 — 2026-12-02
 
 First public release / 首个公开版本.

@@ -65,13 +65,41 @@ szExtGrp3       BYTE ".cs|.py|.pyw|.java|.c|.h|.cpp|.cc|.cxx|.hpp|.hh|.hxx|.rs|"
 szExtGrp4       BYTE ".sql|", 0
 szExtGrp5       BYTE ".html|.htm|.vue|.razor|.cshtml|.js|.ts|.jsx|.tsx|.css|.scss|.less|", 0
 
-; Group table: { QWORD pAsciiList, QWORD pProgIdW, QWORD iconIndex } (24 bytes each)
-GroupTable      QWORD OFFSET szExtGrp0, OFFSET szPidTxt,  1
-                QWORD OFFSET szExtGrp1, OFFSET szPidJson, 2
-                QWORD OFFSET szExtGrp2, OFFSET szPidXml,  3
-                QWORD OFFSET szExtGrp3, OFFSET szPidCs,   4
-                QWORD OFFSET szExtGrp4, OFFSET szPidSql,  5
-                QWORD OFFSET szExtGrp5, OFFSET szPidWeb,  6
+szTxtShellNewKey WORD 'S','o','f','t','w','a','r','e','\','C'
+                WORD 'l','a','s','s','e','s','\','.','t','x'
+                WORD 't','\','S','h','e','l','l','N','e','w'
+                WORD 0
+szNullFileVal   WORD 'N','u','l','l','F','i','l','e',0
+szItemNameVal   WORD 'I','t','e','m','N','a','m','e',0
+szFriendlyVal   WORD 'F','r','i','e','n','d','l','y','T','y'
+                WORD 'p','e','N','a','m','e',0
+szTxtFriendly   WORD '@','%','S','y','s','t','e','m','R','o'
+                WORD 'o','t','%','\','s','y','s','t','e','m'
+                WORD '3','2','\','n','o','t','e','p','a','d'
+                WORD '.','e','x','e',',','-','4','6','9',0
+szTxtItemName   WORD '@','%','S','y','s','t','e','m','R','o'
+                WORD 'o','t','%','\','s','y','s','t','e','m'
+                WORD '3','2','\','n','o','t','e','p','a','d'
+                WORD '.','e','x','e',',','-','4','7','0',0
+szEmptyW        WORD 0
+szDescTxt       WORD 'T','e','x','t',' ','D','o','c','u','m'
+                WORD 'e','n','t',0
+szDescJson      WORD 'J','S','O','N',' ','F','i','l','e',0
+szDescXml       WORD 'X','M','L',' ','F','i','l','e',0
+szDescCs        WORD 'S','o','u','r','c','e',' ','C','o','d'
+                WORD 'e',' ','F','i','l','e',0
+szDescSql       WORD 'S','Q','L',' ','S','c','r','i','p','t'
+                WORD 0
+szDescWeb       WORD 'W','e','b',' ','S','o','u','r','c','e'
+                WORD ' ','F','i','l','e',0
+
+; Group table: { QWORD pAsciiList, QWORD pProgIdW, QWORD iconIndex, QWORD pTypeNameW } (32 bytes each)
+GroupTable      QWORD OFFSET szExtGrp0, OFFSET szPidTxt,  1, OFFSET szDescTxt
+                QWORD OFFSET szExtGrp1, OFFSET szPidJson, 2, OFFSET szDescJson
+                QWORD OFFSET szExtGrp2, OFFSET szPidXml,  3, OFFSET szDescXml
+                QWORD OFFSET szExtGrp3, OFFSET szPidCs,   4, OFFSET szDescCs
+                QWORD OFFSET szExtGrp4, OFFSET szPidSql,  5, OFFSET szDescSql
+                QWORD OFFSET szExtGrp5, OFFSET szPidWeb,  6, OFFSET szDescWeb
 
 .code
 
@@ -217,6 +245,7 @@ Assoc_ApplyMask PROC FRAME
     mov     rsi, QWORD PTR [rbx]            ; pAsciiList
     mov     rdi, QWORD PTR [rbx + 8]        ; pProgIdW
     mov     r14, QWORD PTR [rbx + 16]       ; iconIndex
+    mov     r15, QWORD PTR [rbx + 24]       ; pTypeNameW
 
     mov     eax, 1
     mov     ecx, r13d
@@ -225,6 +254,35 @@ Assoc_ApplyMask PROC FRAME
     jz      @@grp_remove
 
     ; --- Register this group ---
+    lea     rcx, [rsp + 280h]
+    lea     rdx, szExtKeyFmt
+    mov     r8, rdi
+    call    wsprintfW
+    lea     rcx, [rsp + 280h]
+    xor     edx, edx
+    mov     r8, r15
+    mov     r9d, REG_SZ
+    call    Reg_WriteStr
+
+    ; Preserve Windows Explorer "New -> Text Document" ShellNew for .txt
+    test    r13d, r13d
+    jnz     @@reg_icon
+    lea     rcx, [rsp + 280h]
+    lea     rdx, szFriendlyVal
+    lea     r8, szTxtFriendly
+    mov     r9d, REG_EXPAND_SZ
+    call    Reg_WriteStr
+    lea     rcx, szTxtShellNewKey
+    lea     rdx, szNullFileVal
+    lea     r8, szEmptyW
+    mov     r9d, REG_SZ
+    call    Reg_WriteStr
+    lea     rcx, szTxtShellNewKey
+    lea     rdx, szItemNameVal
+    lea     r8, szTxtItemName
+    mov     r9d, REG_EXPAND_SZ
+    call    Reg_WriteStr
+@@reg_icon:
     lea     rcx, [rsp + 280h]
     lea     rdx, szIconKeyFmt
     mov     r8, rdi
@@ -312,6 +370,12 @@ Assoc_ApplyMask PROC FRAME
     lea     rdx, [rsp + 280h]
     call    RegDeleteTreeW
 
+    test    r13d, r13d
+    jnz     @@rm_ext_lp
+    mov     rcx, HKEY_CURRENT_USER
+    lea     rdx, szTxtShellNewKey
+    call    RegDeleteTreeW
+
 @@rm_ext_lp:
     movzx   eax, BYTE PTR [rsi]
     test    eax, eax
@@ -374,7 +438,7 @@ Assoc_ApplyMask PROC FRAME
     jmp     @@rm_ext_lp
 
 @@grp_nx:
-    add     rbx, 24
+    add     rbx, 32
     inc     r13d
     jmp     @@grp_lp
 

@@ -1,9 +1,9 @@
 # AsmCodePad — Release Notes / 发布说明
 
-**版本 Version:** v42 · First Public Release / 首个公开版本  
-**日期 Date:** 2026-12-02  
+**版本 Version:** v43 · Public update / 公开发布更新  
+**日期 Date:** 2026-12-04  
 **平台 Platform:** Windows x64  
-**可执行文件 Executable:** `bin/AsmCodePad.exe` (181 KB)
+**可执行文件 Executable:** `bin/AsmCodePad.exe` (~182 KB / 185,856 bytes)
 
 ---
 
@@ -11,7 +11,9 @@
 
 ### 发布亮点
 
-- **181 KB 单文件**：纯 MASM64 x64 汇编实现，无第三方运行时，拷贝即用。
+- **约 182 KB 单文件**：纯 MASM64 x64 汇编实现，无第三方运行时，拷贝即用。
+- **桌面新建文本文档**：注册 TXT 类型时保留 Windows 资源管理器「新建 → 文本文档」入口。
+- **多类型图标**：TXT / JSON / XML / CS / SQL / WEB 六类文件显示专属图标与友好类型名。
 - **极低内存占用**：打开后约 **1.8 MB**；加载 300 KB Markdown 文档约 **2.4 MB**。
 - **秒开大文件**：轻量语法着色，**10 MB 文件也能秒开**，滚动流畅不闪烁。
 - **多语言高亮**：覆盖 JSON、XML、HTML、Vue、C#、Python、JS/TS、SQL、CSS、Java、C/C++、Rust、Markdown 等常见格式。
@@ -36,7 +38,7 @@
 
 下载并解压发布包，直接运行 `AsmCodePad.exe`。若要从源码构建，请使用 Visual Studio 2022 的 C++ 工具链运行 `build.bat`。
 
-**SHA-256 (`AsmCodePad.exe`)**：`06a9c10493eb7b24842e366f4697b77df441252ff19f3eb7bb983623a8c7cc4d`
+**SHA-256 (`AsmCodePad.exe`)**：`bc17e9ae63d44971155329e402d7ece2d5d003197b33da7ffe76a21bb7763048`
 
 ---
 
@@ -44,7 +46,9 @@
 
 ### Highlights
 
-- **181 KB single file**: written in pure MASM64 x64 assembly, no third-party runtime, ready to run.
+- **Approximately 182 KB single file**: written in pure MASM64 x64 assembly, no third-party runtime, ready to run.
+- **Desktop "New Text Document"**: preserves the Windows Explorer "New → Text Document" entry when the TXT group is registered.
+- **Multi-type icons**: dedicated icons and friendly type names for TXT / JSON / XML / CS / SQL / WEB files.
 - **Extremely low memory usage**: about **1.8 MB** after opening and about **2.4 MB** with a 300 KB Markdown document loaded.
 - **Instant on large files**: lightweight syntax coloring; even a **10 MB** file opens instantly with smooth, flicker-free scrolling.
 - **Multi-language highlighting**: JSON, XML, HTML, Vue, C#, Python, JS/TS, SQL, CSS, Java, C/C++, Rust, Markdown and more.
@@ -69,4 +73,4 @@
 
 Download and extract the release archive, then run `AsmCodePad.exe`. To build from source, run `build.bat` with the Visual Studio 2022 C++ toolchain installed.
 
-**SHA-256 (`AsmCodePad.exe`)**: `06a9c10493eb7b24842e366f4697b77df441252ff19f3eb7bb983623a8c7cc4d`
+**SHA-256 (`AsmCodePad.exe`)**: `bc17e9ae63d44971155329e402d7ece2d5d003197b33da7ffe76a21bb7763048`

@@ -187,6 +187,7 @@ KEY_READ                    EQU 00020019h
 KEY_WRITE                   EQU 00020006h
 REG_NONE                    EQU 0
 REG_SZ                      EQU 1
+REG_EXPAND_SZ               EQU 2
 REG_DWORD                   EQU 4
 
 IDM_ENC_REOPEN_UTF8         EQU 3001

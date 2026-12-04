@@ -1,7 +1,7 @@
 # AsmCodePad
 
-> **181 KB 的 MASM64 极速源码查看器与轻量记事本。**  
-> **A 181 KB MASM64 source viewer and lightweight notepad.**
+> **约 182 KB 的 MASM64 极速源码查看器与轻量记事本。**  
+> **An approximately 182 KB MASM64 source viewer and lightweight notepad.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=flat-square)
 
@@ -9,7 +9,7 @@
 
 ![Language](https://img.shields.io/badge/written%20in-MASM64-7B68EE?style=flat-square)
 
-![Size](https://img.shields.io/badge/binary-181%20KB-2EA44F?style=flat-square)
+![Size](https://img.shields.io/badge/binary-%7E182%20KB-2EA44F?style=flat-square)
 
 ![Memory](https://img.shields.io/badge/RAM-1.8%20MB-2088C0?style=flat-square)
 
@@ -31,13 +31,13 @@
 
 ### 一句话介绍
 
-AsmCodePad 是一个用纯 x64 汇编（MASM64）写成的 Windows 源码查看器与记事本：单文件只有 **181 KB**，秒开、不卡大文件，能高亮二十多种常见语言，还能直接把 Markdown 渲染成可阅读的预览。
+AsmCodePad 是一个用纯 x64 汇编（MASM64）写成的 Windows 源码查看器与记事本：单文件约 **182 KB**（185,856 字节），秒开、不卡大文件，能高亮二十多种常见语言，还能直接把 Markdown 渲染成可阅读的预览。
 
 ### 为什么选择它
 
 | 维度 | AsmCodePad                                                   |
 | :- | :----------------------------------------------------------- |
-| 体积 | 单个 EXE 约 **181 KB**，拷到 U 盘就能用                                |
+| 体积 | 单个 EXE 约 **182 KB**（185,856 字节），拷到 U 盘就能用                 |
 | 内存 | 打开后约 **1.8 MB**；加载 300 KB Markdown 文档约 **2.4 MB**            |
 | 启动 | 冷启动毫秒级，即使 **10 MB** 文件也秒开；没有 .NET / Python / Electron 运行时负担  |
 | 依赖 | 仅使用 Windows 系统自带的 `Msftedit.dll` / `RICHEDIT50W` 与 Win32 API |
@@ -64,7 +64,7 @@ AsmCodePad 是一个用纯 x64 汇编（MASM64）写成的 Windows 源码查看�
 - **个性化设置**  
   代码折叠、自动换行、缩进引导线、2 / 4 空格缩进、三种主题、自定义字体；设置保存在注册表。
 - **文件关联与拖拽**  
-  `register_file_icons.bat` 可在当前用户（HKCU，无需管理员）注册 TXT / JSON / XML / CS / SQL / WEB 六类文件图标与打开方式。支持把文件拖进窗口、命令行传参打开、`Ctrl+G` 跳行。
+  `register_file_icons.bat` 可在当前用户（HKCU，无需管理员）注册 TXT / JSON / XML / CS / SQL / WEB 六类文件图标与类型名，并保留 Windows 资源管理器「新建 → 文本文档」入口。支持把文件拖进窗口、命令行传参打开、`Ctrl+G` 跳行。
 
 ### 快速开始
 
@@ -88,7 +88,7 @@ AsmCodePad 是一个用纯 x64 汇编（MASM64）写成的 Windows 源码查看�
 
 ```text
 AsmCodePad/
-├── bin/AsmCodePad.exe        # 可直接运行的单文件程序（181 KB）
+├── bin/AsmCodePad.exe        # 可直接运行的单文件程序（约 182 KB）
 ├── build.bat                 # 一键编译脚本（ml64 + rc + link）
 ├── register_file_icons.bat   # 注册文件关联，无需管理员
 ├── resource.rc               # 对话框、图标与清单资源
@@ -117,13 +117,13 @@ MIT License，详见 [LICENSE](LICENSE)。
 
 ### Overview
 
-AsmCodePad is a Windows source viewer and lightweight notepad written entirely in x64 assembly (MASM64). The executable is only **181 KB**, starts in milliseconds, handles large files without lag, highlights more than twenty common languages, and renders Markdown files directly in a built-in preview.
+AsmCodePad is a Windows source viewer and lightweight notepad written entirely in x64 assembly (MASM64). The executable is about **182 KB** (185,856 bytes), starts in milliseconds, handles large files without lag, highlights more than twenty common languages, and renders Markdown files directly in a built-in preview.
 
 ### Why AsmCodePad
 
 | Aspect       | AsmCodePad                                                                                               |
 | :----------- | :------------------------------------------------------------------------------------------------------- |
-| Size         | A single **181 KB** EXE — copy it to a USB stick and go                                                  |
+| Size         | A single **~182 KB** EXE (185,856 bytes) — copy it to a USB stick and go                                  |
 | Memory       | About **1.8 MB** after opening; about **2.4 MB** with a 300 KB Markdown document loaded                  |
 | Startup      | Millisecond cold start — even a **10 MB** file opens instantly; no .NET / Python / Electron runtime      |
 | Dependencies | Only Windows built-in `Msftedit.dll` / `RICHEDIT50W` and Win32 API                                       |
@@ -150,7 +150,7 @@ AsmCodePad is a Windows source viewer and lightweight notepad written entirely i
 - **Personalization**  
   Code folding, word wrap, indent guides, 2 / 4-space indentation, three themes and a configurable font. Preferences are stored in the registry.
 - **File associations and drag & drop**  
-  `register_file_icons.bat` registers icons and Open-with handlers for TXT / JSON / XML / CS / SQL / WEB under HKCU — no administrator rights required. Drop files onto the window or pass a path on the command line; `Ctrl+G` jumps to a line.
+  `register_file_icons.bat` registers icons and friendly type names for TXT / JSON / XML / CS / SQL / WEB under HKCU — no administrator rights required — while preserving the Windows Explorer "New → Text Document" entry. Drop files onto the window or pass a path on the command line; `Ctrl+G` jumps to a line.
 
 ### Quick start
 
@@ -174,7 +174,7 @@ AsmCodePad is a Windows source viewer and lightweight notepad written entirely i
 
 ```text
 AsmCodePad/
-├── bin/AsmCodePad.exe        # Ready-to-run single-file executable (181 KB)
+├── bin/AsmCodePad.exe        # Ready-to-run single-file executable (~182 KB)
 ├── build.bat                 # One-click build script (ml64 + rc + link)
 ├── register_file_icons.bat   # Register file associations, no admin needed
 ├── resource.rc               # Dialogs, icons and manifest resources
